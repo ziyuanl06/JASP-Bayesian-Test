@@ -2,9 +2,9 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build JASP module",
+      "label": "Install JASP module",
       "type": "shell",
-      "command": "R CMD build --no-build-vignettes --no-manual .",
+      "command": "Rscript -e 'install.packages(\".\", repos = NULL, type = \"source\")'",
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": []
     }

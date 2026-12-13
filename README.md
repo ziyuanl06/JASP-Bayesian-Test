@@ -190,6 +190,27 @@ Names mirror the classical module with a `Bayesian` suffix, e.g. classical `sing
 - Reference the issue in the pull request (`Closes #7`) and add a line to `NEWS.md`.
 - Analyses that reuse an existing JASP analysis call its exported `...Internal` function and copy its form from the installed package version, so form and R code stay in sync.
 
+## Use of AI coding agents
+
+AI coding agents may be used in this project, but only up to an agreed level. The goal is that we understand, and can verify, every analysis we ship — and that writing the statistical code stays part of the learning.
+
+From least to most agent involvement:
+
+| Level | What the agent does | What we do | Good for |
+|---|---|---|---|
+| **0. None** | Nothing (at most explains concepts) | Write everything | The statistical core while learning: models, priors, Bayes factors |
+| **1. Chores** | Git, builds, configuration, renaming, installing, issues | Decide what to do and check the result | Setup and maintenance |
+| **2. Skeletons with TODOs** | Creates files, function signatures and empty forms with `# TODO` comments | Fill in all the logic | Starting a new analysis |
+| **3. Filling in blanks** | Fills a specific, small gap we point to (e.g. a helper, or a test following an existing pattern) | Write the design; review every line | Repetitive code next to code we understand |
+| **4. Block implementation** | Implements one well-defined block (e.g. one table or one plot) from a written spec | Write the spec; check the output independently | Larger pieces once the method is understood |
+| **✗ Not allowed** | Implementing a whole analysis or the whole module; choosing methods or priors | — | — |
+
+Rules:
+
+- **The person who opens a pull request is responsible for every line in it**, whoever or whatever wrote it.
+- **State the level in the pull request description**, e.g. "Level 2: skeleton by agent, logic by hand".
+- **Statistical results are always checked independently** — by hand calculation or another package — never only by the agent.
+
 ## License
 
 GPL (>= 2)

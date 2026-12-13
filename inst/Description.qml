@@ -11,7 +11,7 @@ Description
 	maintainer	: "Leo Liu <z.liu4@uva.nl>"
 	website		: "https://jasp-stats.org"
 	license		: "GPL (>= 2)"
-	icon        : "exampleIcon.png" // Located in /inst/icons/
+	icon        : "ribbon-bayesian-tests.svg" // Located in /inst/icons/
 	preloadData: true
 	requiresData: true
 	hasWrappers: true

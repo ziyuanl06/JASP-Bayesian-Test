@@ -17,6 +17,9 @@ Topics that affect several analyses.
 - [Data formats](design/data-formats.md): input layouts for count data and how the form lets users choose one.
 
 ## Decisions
-Short records: context → decision → consequences. Numbered; never renumbered.
+Short records: context → decision → consequences. One folder per analysis, numbered within that folder (never renumbered). Decisions that affect several analyses go in `general/`.
 
-- [0001 Wrap the engine, not the form](decisions/0001-wrap-the-engine-not-the-form.md)
+| Analysis | Decisions |
+|---|---|
+| Two Proportions | [0001 Wrap the engine, not the form](decisions/two-proportions/0001-wrap-the-engine-not-the-form.md) |
+| General | *(none yet)* |

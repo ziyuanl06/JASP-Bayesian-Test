@@ -21,7 +21,7 @@ Do two groups have the same success proportion? Example: were death sentences mo
 Alternative considered: Bayesian contingency tables (Gunel–Dickey Bayes factors; Jamil et al., 2017).
 
 ## Implementation
-Wrap the A/B test's **engine**, not its form — see [decision 0001](../decisions/0001-wrap-the-engine-not-the-form.md):
+Wrap the A/B test's **engine**, not its form — see [decision 0001](../decisions/two-proportions/0001-wrap-the-engine-not-the-form.md):
 
 1. Our own form: data-format choice and variable boxes, followed by the A/B test's settings copied with identical option names.
 2. Our R code converts the chosen layout to one row `y1, n1, y2, n2` and calls `jaspFrequencies::.abTestMain(jaspResults, dataset, options, ready)`.

@@ -11,8 +11,8 @@ It is the Bayesian counterpart of [jaspClassicalTests](https://github.com/jasp-s
 | | Two Independent Means | Do two independent groups have the same mean? | Wrap jaspTTests' Bayesian independent-samples t-test | 🟡 Wrapped, not yet tested | [#2](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/2) |
 | | Two Dependent Means | Do two paired measurements have the same mean? | Wrap jaspTTests' Bayesian paired-samples t-test | 🟡 Wrapped, not yet tested | [#3](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/3) |
 | Proportions (π) | One Proportion | Does a success proportion equal a test value? | Wrap jaspFrequencies' Bayesian binomial test | ⚪ Not started | [#4](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/4) |
-| | Two Proportions | Do two groups have the same success proportion? | Choose method (A/B test or contingency-table BF), then implement | ⚪ Not started | [#5](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/5) |
-| | > 2 Proportions | Do several groups have the same success proportion? | Wrap jaspFrequencies' Bayesian multinomial / contingency analysis, if it fits | ⚪ Not started | [#6](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/6) |
+| | Two Proportions | Do two groups have the same success proportion? | Wrap jaspFrequencies' Bayesian A/B test | ⚪ Not started | [#5](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/5) |
+| | > 2 Proportions | Do several groups have the same success proportion? | Wrap jaspFrequencies' Informed Bayesian Multi-Binomial test (or Bayesian contingency tables), whichever fits | ⚪ Not started | [#6](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/6) |
 | Rates (λ) | One Rate | Does an event rate (Poisson count per time unit) equal a test value? | New: Poisson model with Gamma prior | ⚪ Not started | [#7](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/7) |
 | | Two Rates | Do two groups have the same event rate? | New: Gamma priors on both rates, or a prior on the rate ratio | ⚪ Not started | [#8](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/8) |
 | Variances (σ²) | One Variance | Does a population variance equal a test value? | New: conjugate (inverse-gamma) prior on σ² | ⚪ Not started | [#9](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues/9) |
@@ -34,21 +34,21 @@ Analyses ranked from easiest to hardest:
 3. Two Dependent Means (#3)
 4. One Proportion (#4)
 5. One Correlation (#11)
-6. > 2 Proportions (#6)
-7. One Rate (#7)
-8. One Variance (#9)
-9. Two Proportions (#5)
+6. Two Proportions (#5)
+7. More than 2 Proportions (#6)
+8. One Rate (#7)
+9. One Variance (#9)
 10. Two Rates (#8)
 11. Multiple Variances (#10)
 12. Two Correlations (#12)
-13. > 2 Correlations (#13)
+13. More than 2 Correlations (#13)
 
-Shared Bayesian conventions (#14) come before step 7.
+Shared Bayesian conventions (#14) come before step 8.
 
 ## Examples
 
 What a user might ask, what data they bring, and what the analysis could show. Every analysis shares a basic output — a **Bayes factor table**, the **posterior estimate with a credible interval**, and a **prior/posterior plot** — listed below together with what is specific to each.
-For 1–5 this is what the existing JASP analyses show; for 6–13 it is a suggestion, and depends on the method chosen.
+For 1–7 this is what the existing JASP analyses show; for 8–13 it is a suggestion, and depends on the method chosen.
 
 **1. One Mean**
 - *Question:* Is the average IQ of our students different from 100?
@@ -75,25 +75,25 @@ For 1–5 this is what the existing JASP analyses show; for 6–13 it is a sugge
 - *Data:* two continuous columns.
 - *Output:* r (Pearson; optionally Kendall's τ / Spearman); BF₁₀ for ρ ≠ 0; posterior of ρ with credible interval; scatter plot; prior/posterior and robustness plots.
 
-**6. > 2 Proportions**
+**6. Two Proportions**
+- *Question:* Does website design B get more sign-ups than design A? (A/B test)
+- *Data:* group (A/B) + outcome (yes/no), or counts, e.g. A: 120/1000, B: 150/1000.
+- *Output:* BF for "no difference" vs "B better" vs "A better"; posterior of the difference / log odds ratio; descriptives per group.
+
+**7. More than 2 Proportions**
 - *Question:* Do pass rates differ between four schools?
 - *Data:* grouping column + success column (yes/no), or successes and totals per group.
 - *Output:* BF for "all proportions equal" vs "not all equal" (optionally ordered, e.g. A > B > C); posterior of each proportion; descriptives table and plot.
 
-**7. One Rate**
+**8. One Rate**
 - *Question:* We expect 3 complaints per day — are we getting more?
 - *Data:* a count column, or a summary (45 complaints in 10 days). User sets the test rate and the Gamma prior.
 - *Output:* BF₁₀; posterior of λ with credible interval; prior/posterior plot.
 
-**8. One Variance**
+**9. One Variance**
 - *Question:* A machine should fill bottles with SD ≤ 2 ml — is it more variable?
 - *Data:* one continuous column, or a summary (sample variance and N). User sets the test value and alternative.
 - *Output:* BF₁₀; posterior of σ² and σ with credible intervals; prior/posterior plot; normality check (Q-Q plot).
-
-**9. Two Proportions**
-- *Question:* Does website design B get more sign-ups than design A? (A/B test)
-- *Data:* group (A/B) + outcome (yes/no), or counts, e.g. A: 120/1000, B: 150/1000.
-- *Output:* BF for "no difference" vs "B better" vs "A better"; posterior of the difference / log odds ratio; descriptives per group.
 
 **10. Two Rates**
 - *Question:* Does the night shift have more accidents per 1000 hours than the day shift?
@@ -110,7 +110,7 @@ For 1–5 this is what the existing JASP analyses show; for 6–13 it is a sugge
 - *Data:* two continuous columns + 2-level grouping column, or r and N per group.
 - *Output:* r per group; BF for ρ₁ = ρ₂; posterior of ρ₁ − ρ₂; scatter plot per group.
 
-**13. > 2 Correlations**
+**13. More than 2 Correlations**
 - *Question:* Is the relationship between income and happiness the same in five countries?
 - *Data:* two continuous columns + grouping column with k levels, or r and N per group.
 - *Output:* BF for "all correlations equal" vs "not all equal" (optionally ordered); posterior of each ρ; plot of the group correlations with intervals.

@@ -205,6 +205,14 @@ From least to most agent involvement:
 | **4. Block implementation** | Implements one well-defined block (e.g. one table or one plot) from a written spec | Write the spec; check the output independently | Larger pieces once the method is understood |
 | **✗ Not allowed** | Implementing a whole analysis or the whole module; choosing methods or priors | — | — |
 
+Where agents are **recommended** (little to learn, lots of time to lose):
+
+- **Plot styling**: ggplot / jaspGraphs details such as axes, breaks, labels, colours, legends, sizes. We decide *what* is plotted and check that the values are right; the agent handles how it looks.
+- **QML layout**: arranging controls, labels, sections and tooltips in a form whose options we already defined.
+- **Boilerplate**: wrapping strings for translation (`gettext()`, `qsTr()`), table column setup, repeated option handling.
+- **Help files and documentation** formatting.
+- **Chores**: git, builds, CI and dependency problems.
+
 Rules:
 
 - **The person who opens a pull request is responsible for every line in it**, whoever or whatever wrote it.

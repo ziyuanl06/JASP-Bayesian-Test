@@ -1,4 +1,5 @@
 import(jaspBase)
+import(jaspTTests)
 export(oneSampleTestsBayesianInternal)
 export(indepSampleTestsBayesianInternal)
 export(depSampleTestsBayesianInternal)

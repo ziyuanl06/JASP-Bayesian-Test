@@ -3,12 +3,12 @@ import JASP.Module
 
 Description
 {
-	name		: "jaspModuleTemplate"
-	title		: qsTr("Jasp Module")
-	description	: qsTr("Examples for module builders")
-	version		: "0.1"
-	author		: "JASP Team"
-	maintainer	: "JASP Team <info@jasp-stats.org>"
+	name		: "jaspBayesianTests"
+	title		: qsTr("Bayesian Tests")
+	description	: qsTr("Bayesian counterparts of the classical tests for means, proportions, rates, variances and correlations")
+	version		: "0.1.0"
+	author		: "Leo Liu, Sebas LAST_NAME"
+	maintainer	: "Leo Liu <z.liu4@uva.nl>"
 	website		: "https://jasp-stats.org"
 	license		: "GPL (>= 2)"
 	icon        : "exampleIcon.png" // Located in /inst/icons/
@@ -18,50 +18,34 @@ Description
 
 	GroupTitle
 	{
-		title:	qsTr("Basic interactivity")
+		title:	qsTr("Means")
 	}
 
 	Analysis
 	{
-		title: qsTr("Using the interface") // Title for window
-		menu: qsTr("Using the interface")  // Title for ribbon
-		func: "interfaceExample"           // Function to be called
-		qml: "Interface.qml"               // Design input window
-		requiresData: false                // Allow to run even without data
+		title: qsTr("One Mean") // Title for window
+		menu: qsTr("One Mean")  // Title for ribbon
+		func: "oneSampleTestsBayesian"           // Function to be called
+		qml: "oneSampleTestsBayesian.qml"               // Design input window
+		requiresData: true                // Allow to run even without data
 	}
 
 	Analysis
 	{
-	  title: qsTr("Loading data")
-	  menu: qsTr("Loading data")
-	  func: "processTable"
-	  qml: "LoadingData.qml"
-	}
-
-	GroupTitle
-	{
-		title:	qsTr("Basic functions")
+		title: qsTr("Two Independent Means") // Title for window
+		menu: qsTr("Two Independent Means")  // Title for ribbon
+		func: "indepSampleTestsBayesian"           // Function to be called
+		qml: "indepSampleTestsBayesian.qml"               // Design input window
+		requiresData: true                // Allow to run even without data
 	}
 
 	Analysis
 	{
-	  title: qsTr("Add one")        // Title for window
-	  menu: qsTr("Add one")         // Title for ribbon
-	  func: "addOne"                // Function to be called
-    qml: "AddOne.qml"            // Design input window
-	  requiresData: false           // Allow to run even without data
+		title: qsTr("Two Dependent Means") // Title for window
+		menu: qsTr("Two Dependent Means")  // Title for ribbon
+		func: "depSampleTestsBayesian"           // Function to be called
+		qml: "depSampleTestsBayesian.qml"               // Design input window
+		requiresData: true                // Allow to run even without data
 	}
 
-	GroupTitle
-	{
-	  title: qsTr("Plotting")
-	}
-
-	Analysis
-	{
-	  title: qsTr("Plot a parabola")
-	  func: "parabola"
-	  qml: "Parabola.qml"
-	  requiresData: false
-	}
 }

@@ -25,6 +25,61 @@ It is the Bayesian counterpart of [jaspClassicalTests](https://github.com/jasp-s
 
 Progress is tracked in the [issues](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues) and on the [project board](https://github.com/users/ziyuanl06/projects/1).
 
+## Roadmap: suggested tasks
+
+Small steps, in order. Each step has a clear "done". Don't look further ahead than the current stage.
+
+### ✅ Already done
+- Module skeleton: ribbon with all 5 groups and 13 analyses, icons, stub forms and R functions.
+- The three Means analyses wrap the existing JASP Bayesian t-tests.
+- Issues for every analysis and a project board.
+
+### Stage 1 — Get comfortable (week 1)
+| Task | Who | Done when |
+|---|---|---|
+| Commit and push the current setup | Leo | `master` on GitHub matches your local repo |
+| Invite Sebas; Sebas follows *Development setup* below | Leo + Sebas | **Bayesian Tests** shows up in Sebas's JASP |
+| Open **One Mean** in JASP, run it on a JASP example dataset, tick every option once | both | You can explain what each output table/plot shows |
+| Read Wagenmakers et al. (2018) Part I; discuss together (1 hour) | both | You can explain in your own words what a Bayes factor and a prior are |
+
+### Stage 2 — Finish the Means (weeks 2–3) · issues #1–#3
+| Task | Who | Done when |
+|---|---|---|
+| Install jaspTools; write `tests/testthat/test-oneSampleTestsBayesian.R` with one table test | Leo | `jaspTools::testAnalysis("oneSampleTestsBayesian")` passes |
+| Copy that test for the two other Means analyses | Sebas | All three test files pass |
+| Reproduce one Means Bayes factor in plain R with `BayesFactor::ttestBF()` | Sebas | Same number as JASP (first "independent check") |
+| Merge via pull request, reviewed by the other person | both | #1–#3 closed, README status 🟢 |
+
+### Stage 3 — The easy wrappers (weeks 3–5) · issues #4, #11, #6
+| Task | Who | Done when |
+|---|---|---|
+| **#4 One Proportion**: find jaspFrequencies' Bayesian binomial function, wrap it like the Means | Sebas | Works in JASP + one test |
+| **#11 One Correlation**: same with jaspRegression's Bayesian correlation | Leo | Works in JASP + one test |
+| **#6 > 2 Proportions**: check if the jaspFrequencies Bayesian multinomial analysis fits; write the answer in the issue | Sebas | Decision written in #6 |
+
+### Stage 4 — Agree on the shared design (in parallel with Stage 3) · issue #14
+| Task | Who | Done when |
+|---|---|---|
+| List the options/outputs the existing JASP Bayesian analyses share (BF10/BF01, prior plot, robustness plot, …) | Leo | Checklist in #14 |
+| Meeting with supervisor (and, if possible, the JASP team) about methods for #5, #7–#10, #12, #13 | Leo | One chosen method/paper per issue, written in the issue |
+
+### Stage 5 — The first new analysis together: One Rate (#7)
+| Task | Who | Done when |
+|---|---|---|
+| Write the model (Poisson + Gamma prior) and Bayes factor on paper | both | Formulas in #7 |
+| 10-line R script that computes the BF and posterior for a toy example | Sebas | Numbers match a hand calculation |
+| QML form, R analysis, tests | both | #7 closed |
+
+One Rate becomes the template for every other new analysis.
+
+### Stage 6 — The rest, one issue at a time
+Suggested order: #8 Two Rates → #9 One Variance → #10 Multiple Variances → #5 Two Proportions → #12 / #13 Correlations.
+
+### Weekly rhythm
+- **30 min sync**: what got done, what's blocked, pick the next task from the board.
+- **One paper per week** for the issue you're about to start (see *References*).
+- **Update** the project board and the *Code status* column as you go.
+
 ## References
 
 Suggested starting points, per analysis. Read the general ones first; read the group-specific ones when starting the corresponding issue.

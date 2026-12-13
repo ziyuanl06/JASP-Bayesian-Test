@@ -1,42 +1,64 @@
-# jaspModuleTemplate
+# jaspBayesianTests
 
-This template repository contains example functionality, which makes it an excellent starting point for developing a new JASP module.
-It contains the necessary files and structure, plus a numbers of examples to get started and to understand JASP's internals.
+A [JASP](https://jasp-stats.org) module with Bayesian hypothesis tests, organised by parameter.
+It is the Bayesian counterpart of [jaspClassicalTests](https://github.com/jasp-stats/jaspClassicalTests): the same analyses, grouped the same way, reporting Bayes factors and posterior estimates instead of p-values.
 
-## How to use this repository
+## Analyses
 
-1. Fork this template repository to your own GitHub account
-2. Clone it to your machine
-3. Open JASP and add it as a development module
+| Group | Analysis | Status |
+|---|---|---|
+| Means (μ) | One Mean | wraps jaspTTests |
+| | Two Independent Means | wraps jaspTTests |
+| | Two Dependent Means | wraps jaspTTests |
+| Proportions (π) | One Proportion | planned |
+| | Two Proportions | planned |
+| | > 2 Proportions | planned |
+| Rates (λ) | One Rate | planned |
+| | Two Rates | planned |
+| Variances (σ²) | One Variance | planned |
+| | Multiple Variances | planned |
+| Correlations (ρ) | One Correlation | planned |
+| | Two Correlations | planned |
+| | > 2 Correlations | planned |
 
-### For newcomers
+Progress is tracked in the [issues](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues) and on the [project board](https://github.com/users/ziyuanl06/projects/1).
 
-It is very illuminating to take a look at our examples **and** at the files that generate them.
+## Development setup
 
-For instance, the image below shows the different menus for the _"Using the interface"_ analysis, together with the files that generate them:
+1. Clone this repository and open it in VS Code (or RStudio).
+2. In R, from the repository folder, install the pinned packages:
+   ```r
+   renv::restore()
+   ```
+3. Find the project library:
+   ```sh
+   Rscript -e '.libPaths()[1]'
+   ```
+4. In JASP: *Preferences → Advanced*, enable **Developer mode** and set the **direct libpath** folder to that path.
+5. Install the module into the project library with **Cmd+Shift+B** in VS Code (task *Install JASP module*), or:
+   ```r
+   install.packages(".", repos = NULL, type = "source")
+   ```
+6. Restart JASP: **Bayesian Tests** appears in the ribbon. Repeat step 5 and reload after every change.
 
-![](inst/img/JASP.png)
+## Structure
 
-### For contributors
+| Path | Contents |
+|---|---|
+| `inst/Description.qml` | Ribbon: groups, analyses, icons |
+| `inst/qml/` | One input form per analysis (`<classicalName>Bayesian.qml`) |
+| `inst/qml/jaspTTests/` | Forms copied from jaspTTests for the wrapped Means analyses |
+| `R/` | Analysis functions (`<classicalName>BayesianInternal`) |
+| `tests/testthat/` | Unit tests (testthat + jaspTools) |
 
-Feel free to reuse and adapt to your needs.
-Feel also free to remove the ones you don't need.
+Names mirror the classical module with a `Bayesian` suffix, e.g. classical `singleProportion` → `singleProportionBayesian`.
 
-## R wrappers
+## Contributing
 
-With `hasWrappers: true` in `inst/Description.qml`, every analysis can also be run from R, e.g. `jaspModuleTemplate::addOne(my_number = 41)`.
-The analysis code itself is the function `<func>Internal` (e.g. `addOneInternal` in `R/addOne.R`); `R/<func>Wrapper.R` and `man/<func>.Rd` are generated from the QML form, with one argument per option.
-Export both names in `NAMESPACE`.
+- One branch and one pull request per issue; `master` only changes through reviewed pull requests.
+- Reference the issue in the pull request (`Closes #7`) and add a line to `NEWS.md`.
+- Analyses that reuse an existing JASP analysis call its exported `...Internal` function and copy its form from the installed package version, so form and R code stay in sync.
 
-Do not edit the generated files: the workflow `.github/workflows/update-wrappers.yml` regenerates them on every push to `master` that changes a form or `inst/Description.qml`, and commits them.
-To regenerate them locally, run `Rscript update-wrappers/updateWrappers.R <path to the module>` from a checkout of [jasp-actions](https://github.com/jasp-stats/jasp-actions), with [jaspSyntax](https://github.com/jasp-stats/jaspSyntax) and roxygen2 installed.
+## License
 
-## Contributing back new module to JASP
-
-Once you have developed your module, you can contribute it back to JASP by creating a pull request.
-The JASP team will review your module and provide feedback.
-Once your module is accepted, a new repo is created in the JASP organization and your module is added to the JASP module repository.
-
-## Reference
-
-[Tutorial: Development of a JASP module](https://github.com/jasp-stats/jasp-desktop/blob/development/Docs/development/jasp-modules-tutorial.md)
+GPL (>= 2)

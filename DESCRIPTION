@@ -1,12 +1,14 @@
-Package: jaspModuleTemplate
-Type: Package 
-Title: A module for JASP
-Version: 0.1.2
-Date: 2020-10-15
-Author: JASP Team
+Package: jaspBayesianTests
+Type: Package
+Title: Bayesian Tests for JASP
+Version: 0.1.0
+Date: 2026-12-13
+Authors@R:
+    person("Leo", "Liu", role = c("aut", "cre"), email = "z.liu4@uva.nl")
+    person("Sebas", "LAST_NAME", role = c("aut", "cre"), email = "YOUR_EMAIL")
 Website: jasp-stats.org
-Maintainer: JASP Team <info@jasp-stats.org>
-Description: Example module showing basic functionality. Use it for inspiration when creating your own module.
+Maintainer: Leo Liu <YOUR_EMAIL>
+Description: Bayesian counterparts of the analyses in jaspClassicalTests: Bayes factor tests and posterior estimation for one or more means, proportions, rates, variances and correlations.
 License: GPL (>= 2)
 Encoding: UTF-8
 Imports:

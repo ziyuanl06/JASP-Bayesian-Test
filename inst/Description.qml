@@ -19,6 +19,7 @@ Description
 	GroupTitle
 	{
 		title:	qsTr("Means")
+		icon:	"param-mu-grey.svg"
 	}
 
 	Analysis

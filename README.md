@@ -25,6 +25,45 @@ It is the Bayesian counterpart of [jaspClassicalTests](https://github.com/jasp-s
 
 Progress is tracked in the [issues](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues) and on the [project board](https://github.com/users/ziyuanl06/projects/1).
 
+## References
+
+Suggested starting points, per analysis. Read the general ones first; read the group-specific ones when starting the corresponding issue.
+
+### General background
+- Wagenmakers, E.-J., et al. (2018). Bayesian inference for psychology. **Part I**: Theoretical advantages and practical ramifications; **Part II**: Example applications with JASP. *Psychonomic Bulletin & Review, 25*, 35–57 and 58–76.
+- van Doorn, J., et al. (2021). The JASP guidelines for conducting and reporting a Bayesian analysis. *Psychonomic Bulletin & Review, 28*, 813–826. *(What the output of each analysis should contain.)*
+- Lee, M. D., & Wagenmakers, E.-J. (2013). *Bayesian Cognitive Modeling: A Practical Course.* Cambridge University Press. *(Binomial models, priors, Savage–Dickey.)*
+- Wagenmakers, E.-J., Lodewyckx, T., Kuriyal, H., & Grasman, R. (2010). Bayesian hypothesis testing for psychologists: A tutorial on the Savage–Dickey method. *Cognitive Psychology, 60*, 158–189.
+- Kass, R. E., & Raftery, A. E. (1995). Bayes factors. *Journal of the American Statistical Association, 90*, 773–795.
+
+### Means — One Mean, Two Independent Means, Two Dependent Means
+- Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., & Iverson, G. (2009). Bayesian t tests for accepting and rejecting the null hypothesis. *Psychonomic Bulletin & Review, 16*, 225–237.
+- Gronau, Q. F., Ly, A., & Wagenmakers, E.-J. (2020). Informed Bayesian t-tests. *The American Statistician, 74*, 137–143.
+- Code: [jaspTTests](https://github.com/jasp-stats/jaspTTests) (what we wrap); R package `BayesFactor` (`ttestBF()`) for independent checks.
+
+### Proportions
+- **One Proportion:** Lee & Wagenmakers (2013), binomial chapters (beta prior on θ). Code: Bayesian Binomial Test in [jaspFrequencies](https://github.com/jasp-stats/jaspFrequencies).
+- **Two Proportions:** Gronau, Q. F., Raj K. N., A., & Wagenmakers, E.-J. (2021). Informed Bayesian inference for the A/B test. *Journal of Statistical Software, 100*(17). [doi:10.18637/jss.v100.i17](https://doi.org/10.18637/jss.v100.i17) — R package `abtest` (based on Kass & Vaidyanathan, 1992).
+- **Two / > 2 Proportions:** Jamil, T., Ly, A., Morey, R. D., Love, J., Marsman, M., & Wagenmakers, E.-J. (2017). Default "Gunel and Dickey" Bayes factors for contingency tables. *Behavior Research Methods, 49*, 638–652. [doi:10.3758/s13428-016-0739-8](https://doi.org/10.3758/s13428-016-0739-8) — `BayesFactor::contingencyTableBF()`.
+- **> 2 Proportions (ordered hypotheses):** Sarafoglou, A., Haaf, J. M., Ly, A., Gronau, Q. F., Wagenmakers, E.-J., & Marsman, M. (2023). Evaluating multinomial order restrictions with bridge sampling. *Psychological Methods, 28*, 322–338. [doi:10.1037/met0000411](https://doi.org/10.1037/met0000411) — R package `multibridge`.
+
+### Rates
+- **One Rate:** Gelman, A., et al. (2013). *Bayesian Data Analysis* (3rd ed.), ch. 2 — Poisson model with conjugate Gamma prior.
+- **Two Rates:** Ly, A. (2017). *Mathematical and Statistical Foundations of Bayesian Hypothesis Tests* (PhD thesis, University of Amsterdam), chapter "A limit-consistent Bayes factor for testing the equality of two Poisson rates" (also discusses Jeffreys's Bayes factor for this problem). [ir.cwi.nl/pub/27435](https://ir.cwi.nl/pub/27435/Thesis_A_Ly)
+
+### Variances
+- **One Variance and Multiple Variances:** Dablander, F., van den Bergh, D., Wagenmakers, E.-J., & Ly, A. (2024). Default Bayes factors for testing the (in)equality of several population variances. *Bayesian Analysis, 19*, 699–723. [doi:10.1214/23-BA1369](https://doi.org/10.1214/23-BA1369) — covers both the one-variance test value and k-group (in)equality; R package `bfvartest`.
+- Alternative: Böing-Messing, F., & Mulder, J. (2018). Automatic Bayes factors for testing equality- and inequality-constrained hypotheses on variances. *Psychometrika, 83*, 586–617.
+
+### Correlations
+- **One Correlation:** Ly, A., Verhagen, J., & Wagenmakers, E.-J. (2016). Harold Jeffreys's default Bayes factor hypothesis tests: Explanation, extension, and application in psychology. *Journal of Mathematical Psychology, 72*, 19–32.
+- Ly, A., Marsman, M., & Wagenmakers, E.-J. (2018). Analytic posteriors for Pearson's correlation coefficient. *Statistica Neerlandica, 72*, 4–13.
+- van Doorn, J., Ly, A., Marsman, M., & Wagenmakers, E.-J. (2018). Bayesian inference for Kendall's rank correlation coefficient. *The American Statistician, 72*, 303–308. *(Rank-based option.)*
+- Code: Bayesian Correlation in [jaspRegression](https://github.com/jasp-stats/jaspRegression).
+- **Two / > 2 Correlations:** Mulder, J. (2016). Bayes factors for testing order-constrained hypotheses on correlations. *Journal of Mathematical Psychology, 72*, 104–115.
+- Mulder, J., & Gelissen, J. P. T. M. (2023). Bayes factor testing of equality and order constraints on measures of association in social research. *Journal of Applied Statistics, 50*, 315–351. [doi:10.1080/02664763.2021.1992360](https://doi.org/10.1080/02664763.2021.1992360)
+- Mulder, J., et al. (2021). BFpack: Flexible Bayes factor testing of scientific theories in R. *Journal of Statistical Software, 100*(18). [doi:10.18637/jss.v100.i18](https://doi.org/10.18637/jss.v100.i18) — R package `BFpack`, also available in JASP as the BFpack module (also relevant for variances).
+
 ## Development setup
 
 1. Clone this repository and open it in VS Code (or RStudio).

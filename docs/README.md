@@ -5,21 +5,16 @@ Design notes and decisions for jaspBayesianTests. The [README](../README.md) giv
 Changes to these documents go through pull requests, like code.
 
 ## Analyses
-One file per analysis, created when work on it starts. Use the [template](analyses/_template.md).
+One folder per analysis, created when work on it starts: a `README.md` note and a `decisions/` folder. Copy the [template](analyses/_template/README.md) to begin.
 
-| Analysis | Notes |
+| Analysis | Folder |
 |---|---|
-| Two Proportions | [analyses/two-proportions.md](analyses/two-proportions.md) |
+| Two Proportions | [analyses/two-proportions/](analyses/two-proportions/README.md) |
 
 ## Design
-Topics that affect several analyses.
+Topics that affect several analyses. Decisions that span analyses go in [`design/decisions/`](design/decisions/).
 
 - [Data formats](design/data-formats.md): input layouts for count data and how the form lets users choose one.
 
 ## Decisions
-Short records: context → decision → consequences. One folder per analysis, numbered within that folder (never renumbered). Decisions that affect several analyses go in `general/`.
-
-| Analysis | Decisions |
-|---|---|
-| Two Proportions | [0001 Wrap the engine, not the form](decisions/two-proportions/0001-wrap-the-engine-not-the-form.md) |
-| General | *(none yet)* |
+Decision records are short files: context → decision → consequences. They are numbered within their folder (`0001-…`, `0002-…`) and never renumbered.

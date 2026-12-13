@@ -8,7 +8,7 @@ For the Means we wrap whole JASP analyses: we copy their form and call their `..
 `ABTestBayesianInternal()` only checks its inputs and calls the exported `jaspFrequencies::.abTestMain(jaspResults, dataset, options, ready)`, which fits the model and builds all tables and plots. The Summary Statistics module already reuses `.abTestMain` this way.
 
 ## Decision
-Use our own form for data input (with a data-format choice, see [data formats](../../design/data-formats.md)), convert the data in R, and call `.abTestMain` for the computation and output. The A/B test's settings are copied into our form with identical option names.
+Use our own form for data input (with a data-format choice, see [data formats](../../../design/data-formats.md)), convert the data in R, and call `.abTestMain` for the computation and output. The A/B test's settings are copied into our form with identical option names.
 
 ## Consequences
 - Users can bring the same data to the classical and Bayesian versions.

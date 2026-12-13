@@ -15,3 +15,6 @@ Candidate methods and references; which one we chose and why.
 Wrap (which function) or new code; supported data formats; differences from the classical version.
 
 ## Open questions
+
+## Decisions
+Record decisions as numbered files in `decisions/` next to this note (`0001-short-title.md`: context → decision → consequences), and list them here.

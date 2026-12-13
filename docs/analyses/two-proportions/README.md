@@ -6,7 +6,7 @@ Issue: #5 · Classical counterpart: `twoProportions` · Ours: `twoProportionsBay
 Do two groups have the same success proportion? Example: were death sentences more common when the victim was white than when the victim was black?
 
 ## Classical counterpart
-- Data: layouts A or B (see [data formats](../design/data-formats.md)), detected automatically.
+- Data: layouts A or B (see [data formats](../../design/data-formats.md)), detected automatically.
 - Options: alternative (≠, >, <), χ² test, Fisher's exact test, confidence interval, relative risk, odds ratio, continuity correction, Vovk-Sellke MPR, descriptives table and plot.
 - Output: *Test of Two Proportions* (χ², df, p) and *Effect Sizes* (difference p₁ − p₂, relative risk, odds ratio, with CIs).
 - Group 1 is the first factor level.
@@ -21,7 +21,7 @@ Do two groups have the same success proportion? Example: were death sentences mo
 Alternative considered: Bayesian contingency tables (Gunel–Dickey Bayes factors; Jamil et al., 2017).
 
 ## Implementation
-Wrap the A/B test's **engine**, not its form — see [decision 0001](../decisions/two-proportions/0001-wrap-the-engine-not-the-form.md):
+Wrap the A/B test's **engine**, not its form — see [decision 0001](decisions/0001-wrap-the-engine-not-the-form.md):
 
 1. Our own form: data-format choice and variable boxes, followed by the A/B test's settings copied with identical option names.
 2. Our R code converts the chosen layout to one row `y1, n1, y2, n2` and calls `jaspFrequencies::.abTestMain(jaspResults, dataset, options, ready)`.
@@ -34,3 +34,6 @@ Notes:
 - Which layouts to support at first (proposal: A and B, then D).
 - Keep the alternative-hypothesis wording of the classical form, or the A/B test's hypotheses?
 - Which effect sizes to report alongside the log odds ratio (difference, relative risk)?
+
+## Decisions
+- [0001 Wrap the engine, not the form](decisions/0001-wrap-the-engine-not-the-form.md) (proposed)

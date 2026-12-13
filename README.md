@@ -24,6 +24,7 @@ It is the Bayesian counterpart of [jaspClassicalTests](https://github.com/jasp-s
 **Code status:** ⚪ Not started · 🟠 In progress · 🟡 Wrapped / implemented, not yet tested · 🟢 Tested and merged
 
 Progress is tracked in the [issues](https://github.com/ziyuanl06/JASP-Bayesian-Test/issues) and on the [project board](https://github.com/users/ziyuanl06/projects/1).
+Design notes and decisions are in the [developer documentation](docs/README.md).
 
 ## Roadmap
 
@@ -186,6 +187,7 @@ Names mirror the classical module with a `Bayesian` suffix, e.g. classical `sing
 
 ## Contributing
 
+- Record design reasoning and decisions in [`docs/`](docs/README.md); start a new analysis note from the [template](docs/analyses/_template.md).
 - One branch and one pull request per issue; `master` only changes through reviewed pull requests.
 - Reference the issue in the pull request (`Closes #7`) and add a line to `NEWS.md`.
 - Analyses that reuse an existing JASP analysis call its exported `...Internal` function and copy its form from the installed package version, so form and R code stay in sync.

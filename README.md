@@ -45,6 +45,76 @@ Analyses ranked from easiest to hardest:
 
 Shared Bayesian conventions (#14) come before step 7.
 
+## Examples
+
+What a user might ask, what data they bring, and what the analysis could show. Every analysis shares a basic output — a **Bayes factor table**, the **posterior estimate with a credible interval**, and a **prior/posterior plot** — listed below together with what is specific to each.
+For 1–5 this is what the existing JASP analyses show; for 6–13 it is a suggestion, and depends on the method chosen.
+
+**1. One Mean**
+- *Question:* Is the average IQ of our students different from 100?
+- *Data:* one continuous column, e.g. `IQ`. User sets the test value (100), the alternative (≠ / > / <) and the prior width.
+- *Output:* BF₁₀; posterior of effect size δ with credible interval; prior/posterior, robustness and sequential plots; descriptives (N, mean, SD).
+
+**2. Two Independent Means**
+- *Question:* Do students who sleep 8+ hours score higher on the exam?
+- *Data:* continuous `score` + grouping column with 2 levels.
+- *Output:* as One Mean, δ = standardized group difference; descriptives and raincloud plot per group.
+
+**3. Two Dependent Means**
+- *Question:* Did anxiety drop after a 6-week therapy?
+- *Data:* two continuous columns from the same people: `anxietyBefore`, `anxietyAfter`.
+- *Output:* as One Mean, on the paired differences; raincloud plot of the differences.
+
+**4. One Proportion**
+- *Question:* Is this coin fair? Do more than 50% of voters support the policy?
+- *Data:* one categorical column (yes/no) or counts, e.g. 62 heads in 100 flips. User sets the test value (0.5) and the Beta prior.
+- *Output:* BF₁₀; posterior of θ with credible interval; prior/posterior and sequential plots.
+
+**5. One Correlation**
+- *Question:* Is hours of study related to exam score?
+- *Data:* two continuous columns.
+- *Output:* r (Pearson; optionally Kendall's τ / Spearman); BF₁₀ for ρ ≠ 0; posterior of ρ with credible interval; scatter plot; prior/posterior and robustness plots.
+
+**6. > 2 Proportions**
+- *Question:* Do pass rates differ between four schools?
+- *Data:* grouping column + success column (yes/no), or successes and totals per group.
+- *Output:* BF for "all proportions equal" vs "not all equal" (optionally ordered, e.g. A > B > C); posterior of each proportion; descriptives table and plot.
+
+**7. One Rate**
+- *Question:* We expect 3 complaints per day — are we getting more?
+- *Data:* a count column, or a summary (45 complaints in 10 days). User sets the test rate and the Gamma prior.
+- *Output:* BF₁₀; posterior of λ with credible interval; prior/posterior plot.
+
+**8. One Variance**
+- *Question:* A machine should fill bottles with SD ≤ 2 ml — is it more variable?
+- *Data:* one continuous column, or a summary (sample variance and N). User sets the test value and alternative.
+- *Output:* BF₁₀; posterior of σ² and σ with credible intervals; prior/posterior plot; normality check (Q-Q plot).
+
+**9. Two Proportions**
+- *Question:* Does website design B get more sign-ups than design A? (A/B test)
+- *Data:* group (A/B) + outcome (yes/no), or counts, e.g. A: 120/1000, B: 150/1000.
+- *Output:* BF for "no difference" vs "B better" vs "A better"; posterior of the difference / log odds ratio; descriptives per group.
+
+**10. Two Rates**
+- *Question:* Does the night shift have more accidents per 1000 hours than the day shift?
+- *Data:* counts and exposure per group, e.g. night: 18 in 5000 h, day: 10 in 6000 h.
+- *Output:* BF for equal rates; posterior of the rate ratio with credible interval.
+
+**11. Multiple Variances**
+- *Question:* Are scores equally spread out under three teaching methods? (also: checking the equal-variance assumption before an ANOVA)
+- *Data:* continuous column + grouping column with k levels, or SD and N per group.
+- *Output:* BF for "all variances equal" vs "not equal" (optionally ordered); posterior of each SD; descriptives per group.
+
+**12. Two Correlations**
+- *Question:* Is the link between stress and sleep stronger in students than in workers?
+- *Data:* two continuous columns + 2-level grouping column, or r and N per group.
+- *Output:* r per group; BF for ρ₁ = ρ₂; posterior of ρ₁ − ρ₂; scatter plot per group.
+
+**13. > 2 Correlations**
+- *Question:* Is the relationship between income and happiness the same in five countries?
+- *Data:* two continuous columns + grouping column with k levels, or r and N per group.
+- *Output:* BF for "all correlations equal" vs "not all equal" (optionally ordered); posterior of each ρ; plot of the group correlations with intervals.
+
 ## References
 
 Suggested starting points, per analysis. Read the general ones first; read the group-specific ones when starting the corresponding issue.

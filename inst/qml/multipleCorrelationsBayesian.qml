@@ -4,7 +4,7 @@ Form
 {
     Section 
     {
-        Checkbox
+        CheckBox
         {
             label: qsTr("Test")
             name: "test"
